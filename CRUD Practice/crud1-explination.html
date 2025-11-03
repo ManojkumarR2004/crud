@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <style>
+        body{
+            width: 98vw;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+        }
+        form{
+            border: 1px solid;
+            padding: 20px;
+            width: 300px;
+        }
+        input{
+            margin-bottom: 20px;
+            padding: 6px;
+            width: 100%;
+        }
+        table{
+            width : 900px;
+        }
+        table tr th,table tr td{
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="mt-5 mb-5">Student Management System</h1>
+    <form action="">
+        <input type="text" placeholder="Enter Name" id="name">
+        <input type="text" placeholder="Enter Course" id="course">
+        <input type="text" placeholder="Enter Email" id="email">
+        <button type="button" class="btn btn-primary ps-5 pe-5" onclick="addField()">Add</button>
+        <button type="button" class="btn btn-secondary ps-4 pe-4" onclick="updateField()">Update</button>
+    </form>
+
+    <table class="table-striped table-bordered border-dark mt-5 mb-5 text-center " id="studentTable" >
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">course</th>
+                <th scope="col">Email</th>
+                <th scope="col">Action</th>
+            </tr> 
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+
+    <script>
+        function addField(){ 
+            let name = document.getElementById('name').value.trim();
+            let course = document.getElementById('course').value.trim();
+            let email = document.getElementById('email').value.trim();
+            
+            if (!name || !course || !email){
+                alert('Please Fill All Fields')
+                return;
+            } 
+            else {
+                let table = document.getElementById('studentTable').getElementsByTagName('tbody')[0]; // inga namma table ha call panni atha oru variable la store panrom
+                let newRow = table.insertRow(); // call panna table ha variable name vechu athula insertRow default function use panni new row create panrom
+                newRow.insertCell(0).innerText = name; // create panna row la insertcell function vechu namma user kitta irundhu get panna value va inset pannu nu solrom 
+                newRow.insertCell(1).innerText = course;
+                newRow.insertCell(2).innerText = email;
+                newRow.insertCell(3).innerHTML =` 
+                <button type="button" class="btn btn-secondary" onclick="editField(this)">Edit</button>
+                <button type="button" class="btn btn-danger" onclick="deleteField(this)">Delete</button>
+                `;
+            }
+            clearField(); // another function ha call panni irukom
+            setTimeout(() => {
+                alert('Record Saved Successfully'); // 100ms gap ku aprm indha alert msg show aaga settimeout function use panni irukom
+            }, 100);
+        }
+        function clearField() { // indha function eadhuku na namma once add pannathuku aprm input box empty ha irukka use panrom maybe input box empty aagala na namma add click panna panna value table la add aaite irukkum 
+            document.getElementById('name').value = '';
+            document.getElementById('course').value = '';
+            document.getElementById('email').value = '';
+        }
+        function deleteField(button){ // delete function namma create panna table row ha delete panna use aagum 
+            if(confirm('Are You Sure To Delete Your Record')){ // first confirm message vangum athu true ha irundha mattum tha mattum tha delete pannum
+                button.parentElement.parentElement.remove(); // indha line code namma button oda parent i mean td ha call panrom and athoda parent tr athayum call panni condition true na remove pannu nu solrom;
+            }
+        }
+        let selectRow ;
+        function editField(button){ // namma data va edit panna use panrom
+            selectRow = button.parentElement.parentElement; // namma global la define panna variable la store panrom andha data row ha 
+            document.getElementById('name').value = selectRow.cells[0].innerText; // its the main for edit 
+            document.getElementById('course').value = selectRow.cells[1].innerText; 
+            document.getElementById('email').value = selectRow.cells[2].innerText;// inga namma table la irukka data va input box ku send pannanum namma alrey table data va vangi selectRow nra variable la save pannitom so atha use panni input box la store pannidalam name nra id name vechu irukka input la table la cell[0] la irukka innertext ha podu nu solrom now edit click panna data input ku poidum anga namma change pannikalam
+        }
+        function updateField() { // change panna data va again table la store panrathuku indha function use panrom
+            if (selectRow){ // inga en if ha use panrom na namma table row ha select panna mattum tha update panna mudiyum nu solrathuku ila na else la select box nu alert kuduthu irukom incase namma if la kudukama panna athu input la irukka value ha again and again show pannite irukkum
+                selectRow.cells[0].innerText = document.getElementById('name').value 
+                selectRow.cells[1].innerText = document.getElementById('course').value
+                selectRow.cells[2].innerText = document.getElementById('email').value;// inga namma input la irukka value va table la store panrom row cell 0 la indha value set pannu row cell 1 la indha value set pannu nu solrom
+
+                selectRow = null; // this is iportant because namma row ha select panni update pannathuku aprm input la eadhume irukka koodathu la atha en namma selectrow ku kudukurom la edit la namma selectrow variable ku value assign panni irukom so athanala tha andha variable ha empty panrom just edit and update function run aagum bothu mattum tha andha variable la table row store aagum athu fifnish aanathuku aprm usual ha variable empty aaidum           
+                }
+            else{
+                alert('Select Row To Edit') // row select pannama allert kudutha select pannu nu solrathuku 
+            }
+            clearField(); // asusual update ku aprm input clear aaganum 
+            setTimeout(() => {
+                alert('Record Updated Successfully'); //updated message varanum with 100ms delay
+            }, 100);
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>

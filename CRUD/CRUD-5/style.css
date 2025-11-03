@@ -1,0 +1,51 @@
+body{
+     background-color: rgb(2,17,30);
+}
+
+h1{
+    color: white;
+    text-align: center;
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+}
+
+.form_container{
+    margin-top: 20px;
+    width: 40vw;
+    border-radius: 10px;
+    height: 80vh;
+    padding: 10px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;   
+    text-align: center;
+}
+
+form input{
+    padding: 10px;
+    border-radius: 4px;
+    border: 1ps solid gray;
+}
+
+form button{
+    padding: 10px;
+    background-color: green;
+    color: white;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+table{
+    width: 100%;
+    margin-top: 20px;
+}
+
+.update_form{
+    display: none;
+}
